@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <link rel="icon" href="data:," />
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Gambit · Chess Studio</title
+  ><link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="night.css" />
+  <meta name="theme-color" content="#171a1d" />
+  <body class="night">
+  <header>
+    <div>
+      <strong id="logo"></strong>
+      <menu>
+        <a href="?" id="reviewLink">Game Review</a
+        ><a href="?puzzles" id="puzzlesLink">Puzzles</a
+        ><a href="?play" id="playLink">Play</a>
+      </menu>
+      <nav>
+        <button id="flip" title="Flip board">
+          <i data-lucide="arrow-down-up"></i></button
+        ><button id="sound" title="Toggle sound"></button
+        ><button id="help" title="How to play">
+          <i data-lucide="circle-help"></i>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section>
+      <div id="topPlayer"></div>
+      <div id="board"></div>
+      <div id="bottomPlayer"></div>
+    </section>
+    <aside>
+      <div class="art">
+        <h1>Play Chess</h1>
+        <svg viewBox="0 0 360 110" preserveAspectRatio="none">
+          <circle cx="277" cy="48" r="27" fill="#ffd58a" />
+          <path fill="#779b79" d="M0 110Q70 89 145 91T267 61T360 32V110" />
+          <path fill="#477960" d="M0 110Q97 58 249 86T360 74V110" />
+          <path fill="#153f36" d="M0 110Q140 108 237 92T360 54V110" />
+          <g fill="#153f36" id="trees"></g>
+          <path
+            stroke="#ffe4aa"
+            d="M226 24h8m-4-4v8m79 0h6m-3-3v6M204 57h5m-2-3v6"
+          />
+        </svg>
+      </div>
+      <article hidden id="study"></article>
+      <article id="setup">
+        <div class="tabs">
+          <button class="active" id="cpu">
+            <i data-lucide="bot"></i>Computer</button
+          ><button id="local"><i data-lucide="users"></i>Local</button>
+        </div>
+        <label id="difficulty"
+          >Difficulty<select id="level">
+            <option>Easy</option>
+            <option selected>Medium</option>
+            <option>Hard</option>
+          </select></label
+        >
+        <label
+          >Time control<select id="time">
+            <option value="0">Unlimited</option>
+            <option value="60">1 min · Bullet</option>
+            <option value="180">3 min · Blitz</option>
+            <option value="300">5 min · Blitz</option>
+            <option selected value="600">10 min · Rapid</option>
+            <option value="1800">30 min · Classical</option>
+          </select></label
+        >
+        <div id="colors">
+          Play as
+          <div class="row"></div>
+        </div>
+        <button class="primary" id="start">
+          <i data-lucide="play" fill="currentColor"></i>Start Game
+        </button>
+      </article>
+      <article hidden id="play">
+        <h2 id="status" role="status"></h2>
+        <div id="moves"></div>
+        <div class="row">
+          <button id="undo">Undo</button><button id="resign">Resign</button>
+        </div>
+        <div class="row"><button id="reviewGame">Review game</button><button id="exportGame">Export PGN</button></div>
+        <button class="primary" id="reset">New Game</button>
+      </article>
+    </aside>
+  </main>
+  <dialog></dialog>
+  <script src="game.js"></script>
+</html>
