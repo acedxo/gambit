@@ -868,3 +868,22 @@
     margin: 18px;
   }
 }
+
+/* Engine error and keyboard focus */
+#engineError {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid #a5563f;
+  border-radius: 10px;
+  background: #3a2622;
+  line-height: 1.45;
+}
+#engineError[hidden] {
+  display: none;
+}
+#graph:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+  border-radius: 9px;
+}
